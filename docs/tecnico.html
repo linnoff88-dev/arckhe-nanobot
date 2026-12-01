@@ -483,27 +483,27 @@
     <table>
       <tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr>
       <tr>
-        <td><code>nanobot/agent/loop.py</code></td>
+        <td><code>arckhe-nanobot/agent/loop.py</code></td>
         <td>406</td>
         <td>Motor principal &mdash; recebe mensagens, chama LLM, executa tools</td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/context.py</code></td>
+        <td><code>arckhe-nanobot/agent/context.py</code></td>
         <td>~130</td>
         <td>Monta o prompt &mdash; junta bootstrap files, memoria, skills, historico</td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/subagent.py</code></td>
+        <td><code>arckhe-nanobot/agent/subagent.py</code></td>
         <td>~90</td>
         <td>Gerencia subagentes (max 5 simultaneos)</td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/memory.py</code></td>
+        <td><code>arckhe-nanobot/agent/memory.py</code></td>
         <td>~80</td>
         <td>Memoria do agente (lembrar coisas entre sessoes)</td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/skills.py</code></td>
+        <td><code>arckhe-nanobot/agent/skills.py</code></td>
         <td>~100</td>
         <td>Carrega skills sob demanda</td>
       </tr>
@@ -513,37 +513,37 @@
     <table>
       <tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr>
       <tr>
-        <td><code>nanobot/agent/tools/registry.py</code></td>
+        <td><code>arckhe-nanobot/agent/tools/registry.py</code></td>
         <td>~50</td>
         <td>Registro central de tools disponiveis</td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/tools/filesystem.py</code></td>
+        <td><code>arckhe-nanobot/agent/tools/filesystem.py</code></td>
         <td>~120</td>
         <td>Tools: <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code></td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/tools/shell.py</code></td>
+        <td><code>arckhe-nanobot/agent/tools/shell.py</code></td>
         <td>~130</td>
         <td>Tool: <code>exec</code> (executa comandos no terminal)</td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/tools/web.py</code></td>
+        <td><code>arckhe-nanobot/agent/tools/web.py</code></td>
         <td>~170</td>
         <td>Tools: <code>web_search</code>, <code>web_fetch</code></td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/tools/message.py</code></td>
+        <td><code>arckhe-nanobot/agent/tools/message.py</code></td>
         <td>~40</td>
         <td>Tool: <code>message</code> (envia mensagem pro usuario)</td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/tools/spawn.py</code></td>
+        <td><code>arckhe-nanobot/agent/tools/spawn.py</code></td>
         <td>~60</td>
         <td>Tool: <code>spawn</code> (cria subagentes)</td>
       </tr>
       <tr>
-        <td><code>nanobot/agent/tools/cron.py</code></td>
+        <td><code>arckhe-nanobot/agent/tools/cron.py</code></td>
         <td>~110</td>
         <td>Tool: <code>cron</code> (agenda tarefas)</td>
       </tr>
@@ -553,12 +553,12 @@
     <table>
       <tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr>
       <tr>
-        <td><code>nanobot/bus/queue.py</code></td>
+        <td><code>arckhe-nanobot/bus/queue.py</code></td>
         <td>92</td>
         <td>Fila de mensagens (<code>asyncio.Queue</code>, max 1000)</td>
       </tr>
       <tr>
-        <td><code>nanobot/bus/events.py</code></td>
+        <td><code>arckhe-nanobot/bus/events.py</code></td>
         <td>~50</td>
         <td>Tipos de mensagem (<code>InboundMessage</code>, <code>OutboundMessage</code>)</td>
       </tr>
@@ -568,32 +568,32 @@
     <table>
       <tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr>
       <tr>
-        <td><code>nanobot/channels/base.py</code></td>
+        <td><code>arckhe-nanobot/channels/base.py</code></td>
         <td>~130</td>
         <td>Classe base de todos os canais</td>
       </tr>
       <tr>
-        <td><code>nanobot/channels/telegram.py</code></td>
+        <td><code>arckhe-nanobot/channels/telegram.py</code></td>
         <td>400</td>
         <td>Canal Telegram (polling + envio)</td>
       </tr>
       <tr>
-        <td><code>nanobot/channels/discord.py</code></td>
+        <td><code>arckhe-nanobot/channels/discord.py</code></td>
         <td>~220</td>
         <td>Canal Discord (WebSocket)</td>
       </tr>
       <tr>
-        <td><code>nanobot/channels/whatsapp.py</code></td>
+        <td><code>arckhe-nanobot/channels/whatsapp.py</code></td>
         <td>~150</td>
         <td>Canal WhatsApp (bridge Node.js)</td>
       </tr>
       <tr>
-        <td><code>nanobot/channels/feishu.py</code></td>
+        <td><code>arckhe-nanobot/channels/feishu.py</code></td>
         <td>~270</td>
         <td>Canal Feishu (WebSocket)</td>
       </tr>
       <tr>
-        <td><code>nanobot/channels/dingtalk.py</code></td>
+        <td><code>arckhe-nanobot/channels/dingtalk.py</code></td>
         <td>~100</td>
         <td>Canal DingTalk (Stream)</td>
       </tr>
@@ -603,12 +603,12 @@
     <table>
       <tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr>
       <tr>
-        <td><code>nanobot/providers/base.py</code></td>
+        <td><code>arckhe-nanobot/providers/base.py</code></td>
         <td>~60</td>
         <td>Interface base do provider LLM</td>
       </tr>
       <tr>
-        <td><code>nanobot/providers/registry.py</code></td>
+        <td><code>arckhe-nanobot/providers/registry.py</code></td>
         <td>~100</td>
         <td>Registro de providers (auto-detect, prefixing)</td>
       </tr>
@@ -618,12 +618,12 @@
     <table>
       <tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr>
       <tr>
-        <td><code>nanobot/config/schema.py</code></td>
+        <td><code>arckhe-nanobot/config/schema.py</code></td>
         <td>~100</td>
         <td>Schema de configuracao (Pydantic)</td>
       </tr>
       <tr>
-        <td><code>nanobot/session/manager.py</code></td>
+        <td><code>arckhe-nanobot/session/manager.py</code></td>
         <td>249</td>
         <td>Gerencia sessoes (JSONL, cache LRU)</td>
       </tr>
@@ -633,17 +633,17 @@
     <table>
       <tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr>
       <tr>
-        <td><code>nanobot/security/ratelimit.py</code></td>
+        <td><code>arckhe-nanobot/security/ratelimit.py</code></td>
         <td>~100</td>
         <td>Rate limiter (token bucket por sessao)</td>
       </tr>
       <tr>
-        <td><code>nanobot/security/sanitize.py</code></td>
+        <td><code>arckhe-nanobot/security/sanitize.py</code></td>
         <td>~50</td>
         <td>Sanitiza erros e resultados de tools</td>
       </tr>
       <tr>
-        <td><code>nanobot/security/validators.py</code></td>
+        <td><code>arckhe-nanobot/security/validators.py</code></td>
         <td>~70</td>
         <td>Valida paths, filenames, inputs</td>
       </tr>
@@ -653,17 +653,17 @@
     <table>
       <tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr>
       <tr>
-        <td><code>nanobot/cron/service.py</code></td>
+        <td><code>arckhe-nanobot/cron/service.py</code></td>
         <td>346</td>
         <td>Servico de tarefas agendadas</td>
       </tr>
       <tr>
-        <td><code>nanobot/heartbeat/</code></td>
+        <td><code>arckhe-nanobot/heartbeat/</code></td>
         <td>~40</td>
         <td>Heartbeat para wake-up proativo</td>
       </tr>
       <tr>
-        <td><code>nanobot/cli/commands.py</code></td>
+        <td><code>arckhe-nanobot/cli/commands.py</code></td>
         <td>846</td>
         <td>Todos os comandos CLI (gateway, agent, status, etc.)</td>
       </tr>
@@ -1185,7 +1185,7 @@ Tempo: 00:00  Balde: [10 fichas]
                           |
 +-------------------------------------------------------+
 |              CAMADA 3: Restricao de Workspace          |
-|       (tools so acessam ~/.nanobot/workspace/)         |
+|       (tools so acessam ~/.arckhe-nanobot/workspace/)         |
 +-------------------------------------------------------+
                           |
 +-------------------------------------------------------+
@@ -1241,7 +1241,7 @@ Tempo: 00:00  Balde: [10 fichas]
     <h3>Camada 3: Restricao de Workspace</h3>
     <div class="layer">
       <h4>O que faz</h4>
-      <p>Quando <code>restrictToWorkspace</code> esta ativo (padrao), todos os tools de filesystem (<code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>) so podem acessar arquivos dentro de <code>~/.nanobot/workspace/</code>. Tentativas de acessar <code>/etc/passwd</code>, <code>~/.ssh/</code>, ou qualquer coisa fora do workspace sao <strong>bloqueadas</strong>.</p>
+      <p>Quando <code>restrictToWorkspace</code> esta ativo (padrao), todos os tools de filesystem (<code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>) so podem acessar arquivos dentro de <code>~/.arckhe-nanobot/workspace/</code>. Tentativas de acessar <code>/etc/passwd</code>, <code>~/.ssh/</code>, ou qualquer coisa fora do workspace sao <strong>bloqueadas</strong>.</p>
       <p>O tool <code>exec</code> tambem roda com o diretorio de trabalho setado para o workspace.</p>
     </div>
 
@@ -1291,7 +1291,7 @@ Tempo: 00:00  Balde: [10 fichas]
       <p>Quando rodando em Docker (recomendado para producao):</p>
       <ul>
         <li><strong>Non-root</strong>: o container roda com um usuario sem privilegios</li>
-        <li><strong>Volumes restritos</strong>: apenas <code>~/.nanobot/</code> e montado</li>
+        <li><strong>Volumes restritos</strong>: apenas <code>~/.arckhe-nanobot/</code> e montado</li>
         <li><strong>Sem capabilities extras</strong>: nao tem acesso ao host</li>
         <li><strong>Rede controlada</strong>: so precisa de acesso HTTPS de saida (APIs de LLM e channels)</li>
       </ul>
@@ -1317,11 +1317,11 @@ antigo existe ou o novo, nunca um estado intermediario.</code></pre>
   <!-- =========================================================== -->
   <section id="armazenamento">
     <h2><span class="num">7.</span> Armazenamento</h2>
-    <p>Todo o estado do nanobot vive dentro de <code>~/.nanobot/</code>. Nao usa banco de dados, nao usa Redis, nao usa nada externo. Apenas arquivos no disco.</p>
+    <p>Todo o estado do nanobot vive dentro de <code>~/.arckhe-nanobot/</code>. Nao usa banco de dados, nao usa Redis, nao usa nada externo. Apenas arquivos no disco.</p>
 
     <h3>Estrutura de diretorios</h3>
     <div class="diagram">
-<pre><code>~/.nanobot/
+<pre><code>~/.arckhe-nanobot/
 +-- config.json                    &larr; Configuracao principal
 +-- gateway.log                    &larr; Log do gateway
 +-- sessions/                      &larr; Historico de conversas
@@ -1349,7 +1349,7 @@ antigo existe ou o novo, nunca um estado intermediario.</code></pre>
 
     <h3>Detalhes de cada tipo de armazenamento</h3>
 
-    <h4>Sessoes (<code>~/.nanobot/sessions/*.jsonl</code>)</h4>
+    <h4>Sessoes (<code>~/.arckhe-nanobot/sessions/*.jsonl</code>)</h4>
     <div class="card">
       <h4>Formato JSONL</h4>
       <p>Cada arquivo de sessao usa o formato <strong>JSONL</strong> (JSON Lines) &mdash; uma linha JSON por mensagem. Isso permite append eficiente (adicionar sem reescrever o arquivo todo) e leitura linha por linha (sem carregar tudo na memoria).</p>
@@ -1367,7 +1367,7 @@ antigo existe ou o novo, nunca um estado intermediario.</code></pre>
       </ul>
     </div>
 
-    <h4>Configuracao (<code>~/.nanobot/config.json</code>)</h4>
+    <h4>Configuracao (<code>~/.arckhe-nanobot/config.json</code>)</h4>
     <div class="card">
       <h4>Schema Pydantic</h4>
       <p>O arquivo de configuracao e validado pelo Pydantic v2 (<code>config/schema.py</code>). Se tiver campo errado, tipo errado, ou valor invalido, o nanobot recusa iniciar e mostra o erro exato.</p>
@@ -1383,7 +1383,7 @@ antigo existe ou o novo, nunca um estado intermediario.</code></pre>
 }</code></pre>
     </div>
 
-    <h4>Workspace (<code>~/.nanobot/workspace/</code>)</h4>
+    <h4>Workspace (<code>~/.arckhe-nanobot/workspace/</code>)</h4>
     <div class="card">
       <h4>Arquivos de bootstrap</h4>
       <p>Os arquivos na raiz do workspace sao os "bootstrap files" &mdash; carregados automaticamente no contexto do agente a cada mensagem. Sao eles que definem a personalidade, conhecimento e comportamento:</p>
@@ -1398,19 +1398,19 @@ antigo existe ou o novo, nunca um estado intermediario.</code></pre>
       <p>Limite: cada arquivo de bootstrap tem max <strong>500KB</strong>. Arquivos maiores sao ignorados.</p>
     </div>
 
-    <h4>Cron (<code>~/.nanobot/cron/</code>)</h4>
+    <h4>Cron (<code>~/.arckhe-nanobot/cron/</code>)</h4>
     <div class="card">
       <h4>Tarefas agendadas</h4>
       <p>Os jobs do cron sao salvos em <code>jobs.json</code> e persistidos no disco. O servico de cron (<code>cron/service.py</code>, 346 linhas) verifica a cada 10-30 segundos se ha tarefas para executar. Suporta tres tipos: <code>every</code> (intervalo), <code>cron</code> (expressao cron), e <code>at</code> (data/hora unica).</p>
     </div>
 
-    <h4>Log do gateway (<code>~/.nanobot/gateway.log</code>)</h4>
+    <h4>Log do gateway (<code>~/.arckhe-nanobot/gateway.log</code>)</h4>
     <div class="card">
       <h4>Log de operacao</h4>
       <p>Registra eventos do gateway: startup, shutdown, erros de channels, erros de provider, rate limits ativados, etc. Util para debug. Nao tem rotacao automatica &mdash; o usuario precisa gerenciar o tamanho.</p>
     </div>
 
-    <h4>Memoria (<code>~/.nanobot/workspace/memory/</code>)</h4>
+    <h4>Memoria (<code>~/.arckhe-nanobot/workspace/memory/</code>)</h4>
     <div class="card">
       <h4>Memoria persistente do agente</h4>
       <p>O agente pode gravar informacoes que quer lembrar entre sessoes:</p>
@@ -1428,7 +1428,7 @@ antigo existe ou o novo, nunca um estado intermediario.</code></pre>
       <ul>
         <li><strong>Simples</strong>: nao precisa instalar/configurar nada</li>
         <li><strong>Transparentes</strong>: voce pode abrir e ler qualquer arquivo num editor de texto</li>
-        <li><strong>Portaveis</strong>: copiar <code>~/.nanobot/</code> para outra maquina e voce tem tudo</li>
+        <li><strong>Portaveis</strong>: copiar <code>~/.arckhe-nanobot/</code> para outra maquina e voce tem tudo</li>
         <li><strong>Confiaveis</strong>: escrita atomica previne corrupcao</li>
         <li><strong>Leves</strong>: sem dependencia externa, sem processo separado</li>
       </ul>

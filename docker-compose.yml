@@ -7,7 +7,7 @@ services:
       - "127.0.0.1:18790:18790"
     volumes:
       # Persiste config, sessoes, workspace, cron entre restarts
-      - nanobot-data:/home/nanobot/.nanobot
+      - nanobot-data:/home/arckhe-nanobot/.nanobot
     environment:
       # Opcional: passar API keys via env em vez de config.json
       # - NANOBOT_PROVIDERS__OPENROUTER__API_KEY=sk-or-xxx

@@ -26,7 +26,7 @@
 | `cli/` | 764 | Interface de linha de comando (Typer + readline) |
 | `providers/` | 662 | Abstraçêo de LLMs (12+ provedores via LiteLLM) |
 | `cron/` | 411 | Agendamento de tarefas (cron, intervalos, timestamps) |
-| `config/` | 288 | Configuraçêo com Pydantic (`~/.nanobot/config.json`) |
+| `config/` | 288 | Configuraçêo com Pydantic (`~/.arckhe-nanobot/config.json`) |
 | `session/` | 207 | Histórico de conversas (JSONL por canal/chat) |
 | `heartbeat/` | 135 | Tarefas periódicas a cada 30 min |
 | `bus/` | 124 | Message bus assíncrono (desacoplamento canal ↔ agente) |

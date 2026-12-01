@@ -497,7 +497,7 @@
     <!-- PASSO 4 -->
     <h3><span class="num">4.</span> Clonar o repositorio</h3>
 <pre><code>cd /root && git clone https://github.com/linnoff88-dev/nanobot.git && cd nanobot</code></pre>
-    <p>Isso baixa todo o codigo do nanobot para a pasta <code>/root/nanobot/</code> e entra nela.</p>
+    <p>Isso baixa todo o codigo do nanobot para a pasta <code>/root/arckhe-nanobot/</code> e entra nela.</p>
 
     <!-- PASSO 5 -->
     <h3><span class="num">5.</span> Criar o ambiente virtual (venv)</h3>
@@ -531,7 +531,7 @@
       <ul>
         <li><code>pip install</code> &mdash; Instala um pacote Python e todas as suas dependencias</li>
         <li><code>-e</code> &mdash; Modo "editavel" (editable). Em vez de copiar o codigo para outra pasta, cria um atalho. Assim, se voce fizer <code>git pull</code> para atualizar, as mudancas ja valem automaticamente, sem precisar reinstalar</li>
-        <li><code>.</code> &mdash; O ponto significa "o diretorio atual" (ou seja, <code>/root/nanobot/</code>). Diz ao pip para instalar o projeto que esta aqui</li>
+        <li><code>.</code> &mdash; O ponto significa "o diretorio atual" (ou seja, <code>/root/arckhe-nanobot/</code>). Diz ao pip para instalar o projeto que esta aqui</li>
       </ul>
     </div>
 
@@ -539,7 +539,7 @@
     <h3><span class="num">8.</span> Executar o onboard</h3>
 <pre><code>nanobot onboard</code></pre>
     <p>O comando <code>onboard</code> cria a estrutura de diretorios que o nanobot precisa para funcionar:</p>
-<pre><code>~/.nanobot/
+<pre><code>~/.arckhe-nanobot/
 +-- config.json          &larr; Configuracao principal (criado vazio)
 +-- sessions/            &larr; Pasta para historico de conversas
 +-- workspace/           &larr; Area de trabalho do agente
@@ -551,7 +551,7 @@
 
     <!-- PASSO 9 -->
     <h3><span class="num">9.</span> Editar a configuracao</h3>
-<pre><code>nano ~/.nanobot/config.json</code></pre>
+<pre><code>nano ~/.arckhe-nanobot/config.json</code></pre>
     <p>Cole o seguinte conteudo (ajustando as chaves):</p>
 <pre><code>{
   "llm": {
@@ -593,7 +593,7 @@
 
     <!-- PASSO 10 -->
     <h3><span class="num">10.</span> Proteger a configuracao</h3>
-<pre><code>chmod 600 ~/.nanobot/config.json</code></pre>
+<pre><code>chmod 600 ~/.arckhe-nanobot/config.json</code></pre>
     <p>O <code>chmod 600</code> faz com que <strong>somente o dono</strong> (root) possa ler e escrever esse arquivo. Isso e importante porque o arquivo contem suas chaves de API &mdash; se qualquer usuario do servidor pudesse ler, suas chaves estariam expostas.</p>
 
     <!-- PASSO 11 -->
@@ -634,14 +634,14 @@ alias nbhelp='cd /root/nanobot && bash help.sh'</code></pre>
 <pre><code>nanobot gateway</code></pre>
 
     <p><strong>Modo background</strong> (para deixar rodando mesmo depois de fechar o terminal):</p>
-<pre><code>nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></pre>
+<pre><code>nohup python -m nanobot gateway > ~/.arckhe-nanobot/gateway.log 2>&1 &</code></pre>
 
     <div class="card">
       <h4>O que cada parte do comando background faz?</h4>
       <ul>
         <li><code>nohup</code> &mdash; "No hang up": nao para quando voce fechar o terminal</li>
         <li><code>python -m nanobot gateway</code> &mdash; Inicia o gateway</li>
-        <li><code>&gt; ~/.nanobot/gateway.log</code> &mdash; Redireciona a saida para um arquivo de log</li>
+        <li><code>&gt; ~/.arckhe-nanobot/gateway.log</code> &mdash; Redireciona a saida para um arquivo de log</li>
         <li><code>2&gt;&amp;1</code> &mdash; Erros tambem vao para o mesmo arquivo de log</li>
         <li><code>&amp;</code> &mdash; Roda em segundo plano (libera o terminal)</li>
       </ul>
@@ -657,7 +657,7 @@ alias nbhelp='cd /root/nanobot && bash help.sh'</code></pre>
 <pre><code>apt update && apt upgrade -y && apt install -y python3 python3-venv python3-pip git && \
 cd /root && git clone https://github.com/linnoff88-dev/nanobot.git && cd nanobot && \
 python3 -m venv venv && source venv/bin/activate && pip install -e . && \
-nanobot onboard && nano ~/.nanobot/config.json</code></pre>
+nanobot onboard && nano ~/.arckhe-nanobot/config.json</code></pre>
     </div>
   </section>
 
@@ -737,7 +737,7 @@ nanobot onboard && nano ~/.nanobot/config.json</code></pre>
       </tr>
       <tr>
         <td>Iniciar (background)</td>
-        <td><code>nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></td>
+        <td><code>nohup python -m nanobot gateway > ~/.arckhe-nanobot/gateway.log 2>&1 &</code></td>
       </tr>
       <tr>
         <td>Parar</td>
@@ -745,11 +745,11 @@ nanobot onboard && nano ~/.nanobot/config.json</code></pre>
       </tr>
       <tr>
         <td>Reiniciar</td>
-        <td><code>pkill -f 'nanobot gateway' && sleep 2 && nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></td>
+        <td><code>pkill -f 'nanobot gateway' && sleep 2 && nohup python -m nanobot gateway > ~/.arckhe-nanobot/gateway.log 2>&1 &</code></td>
       </tr>
       <tr>
         <td>Ver log ao vivo</td>
-        <td><code>tail -f ~/.nanobot/gateway.log</code></td>
+        <td><code>tail -f ~/.arckhe-nanobot/gateway.log</code></td>
       </tr>
       <tr>
         <td>Status dos channels</td>
@@ -785,10 +785,10 @@ nb
 git pull && pip install -e .
 
 # 4. Reiniciar o gateway
-nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></pre>
+nohup python -m nanobot gateway > ~/.arckhe-nanobot/gateway.log 2>&1 &</code></pre>
 
     <div class="warning">
-      <strong>Atencao:</strong> O <code>git pull</code> atualiza apenas o <strong>codigo</strong> em <code>/root/nanobot/</code>. Seus dados em <code>~/.nanobot/</code> (config, sessoes, memoria) <strong>nunca sao alterados</strong> pelo git pull.
+      <strong>Atencao:</strong> O <code>git pull</code> atualiza apenas o <strong>codigo</strong> em <code>/root/arckhe-nanobot/</code>. Seus dados em <code>~/.arckhe-nanobot/</code> (config, sessoes, memoria) <strong>nunca sao alterados</strong> pelo git pull.
     </div>
   </section>
 
@@ -801,8 +801,8 @@ nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></pre>
     <p>O nanobot usa <strong>duas pastas separadas</strong>. Entender a diferenca e fundamental:</p>
 
     <div class="diagram">
-<pre><code>/root/nanobot/                        &larr; CODIGO (repositorio git)
-+-- nanobot/                          &larr; Codigo-fonte Python
+<pre><code>/root/arckhe-nanobot/                        &larr; CODIGO (repositorio git)
++-- arckhe-nanobot/                          &larr; Codigo-fonte Python
 |   +-- agent/                        &larr; Logica do agente (loop, tools, context)
 |   +-- bus/                          &larr; Message bus (fila)
 |   +-- channels/                     &larr; Telegram, Discord, WhatsApp...
@@ -820,7 +820,7 @@ nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></pre>
 +-- config.json                       &larr; Exemplo de configuracao (NAO usar este!)
 +-- docs/                             &larr; Documentacao (esta pagina)
 
-/root/.nanobot/                       &larr; DADOS DE RUNTIME (seus dados pessoais)
+/root/.arckhe-nanobot/                       &larr; DADOS DE RUNTIME (seus dados pessoais)
 +-- config.json                       &larr; SUA configuracao real (chaves, modelo, canais)
 +-- gateway.log                       &larr; Log do gateway
 +-- sessions/                         &larr; Historico de conversas (.jsonl)
@@ -836,7 +836,7 @@ nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></pre>
     </div>
 
     <table>
-      <tr><th>Aspecto</th><th><code>/root/nanobot/</code></th><th><code>/root/.nanobot/</code></th></tr>
+      <tr><th>Aspecto</th><th><code>/root/arckhe-nanobot/</code></th><th><code>/root/.arckhe-nanobot/</code></th></tr>
       <tr>
         <td>Conteudo</td>
         <td>Codigo-fonte do programa</td>
@@ -868,10 +868,10 @@ nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></pre>
       <strong>Cuidado com os DOIS config.json!</strong>
       <p>Existem <strong>dois</strong> arquivos chamados <code>config.json</code>:</p>
       <ul>
-        <li><code>/root/nanobot/config.json</code> &mdash; E um <strong>exemplo</strong> que vem com o repositorio. <strong>NAO edite este.</strong></li>
-        <li><code>/root/.nanobot/config.json</code> &mdash; E a sua <strong>configuracao real</strong>. <strong>Edite este.</strong></li>
+        <li><code>/root/arckhe-nanobot/config.json</code> &mdash; E um <strong>exemplo</strong> que vem com o repositorio. <strong>NAO edite este.</strong></li>
+        <li><code>/root/.arckhe-nanobot/config.json</code> &mdash; E a sua <strong>configuracao real</strong>. <strong>Edite este.</strong></li>
       </ul>
-      <p>Se voce editar o arquivo errado, o nanobot nao vai encontrar suas chaves. Sempre use: <code>nano ~/.nanobot/config.json</code></p>
+      <p>Se voce editar o arquivo errado, o nanobot nao vai encontrar suas chaves. Sempre use: <code>nano ~/.arckhe-nanobot/config.json</code></p>
     </div>
   </section>
 
@@ -934,7 +934,7 @@ nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></pre>
         v                v
   +-----------+  +------------------+
   | pkill -f  |  | tail -f          |
-  | 'nanobot  |  | ~/.nanobot/      |
+  | 'nanobot  |  | ~/.arckhe-nanobot/      |
   |  gateway' |  | gateway.log      |
   +-----------+  |                  |
         |        | (Ctrl+C p/ sair  |
@@ -985,9 +985,9 @@ nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></pre>
         <tr><td>Entrou no servidor</td><td><code>nb</code></td></tr>
         <tr><td>Nao lembra dos comandos</td><td><code>nbhelp</code></td></tr>
         <tr><td>Quer ver se ta rodando</td><td><code>ps aux | grep nanobot</code></td></tr>
-        <tr><td>Quer ver o log</td><td><code>tail -f ~/.nanobot/gateway.log</code></td></tr>
+        <tr><td>Quer ver o log</td><td><code>tail -f ~/.arckhe-nanobot/gateway.log</code></td></tr>
         <tr><td>Quer parar</td><td><code>pkill -f 'nanobot gateway'</code></td></tr>
-        <tr><td>Quer iniciar</td><td><code>nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &</code></td></tr>
+        <tr><td>Quer iniciar</td><td><code>nohup python -m nanobot gateway > ~/.arckhe-nanobot/gateway.log 2>&1 &</code></td></tr>
       </table>
     </div>
   </section>

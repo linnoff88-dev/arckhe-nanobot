@@ -436,7 +436,7 @@
   <!-- CHANNELS -->
   <section id="channels">
     <h2><span class="num">1.</span> Channels &mdash; A porta de entrada</h2>
-    <p><strong>Arquivo principal:</strong> <code>nanobot/channels/telegram.py</code> (e discord.py, whatsapp.py, etc.)</p>
+    <p><strong>Arquivo principal:</strong> <code>arckhe-nanobot/channels/telegram.py</code> (e discord.py, whatsapp.py, etc.)</p>
     <p>Pense no channel como um <strong>porteiro</strong>. Cada plataforma (Telegram, Discord, WhatsApp) tem seu porteiro, e todos fazem a mesma coisa:</p>
     <ol>
       <li><strong>Ficam escutando</strong> &mdash; o Telegram usa "polling" (a cada poucos segundos pergunta "tem mensagem nova?")</li>
@@ -470,7 +470,7 @@
   <!-- BUS -->
   <section id="bus">
     <h2><span class="num">2.</span> Message Bus &mdash; A fila de espera</h2>
-    <p><strong>Arquivo:</strong> <code>nanobot/bus/queue.py</code> (~60 linhas)</p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/bus/queue.py</code> (~60 linhas)</p>
     <p>O bus e a peca mais simples: sao <strong>duas filas</strong> (como a fila do banco).</p>
 
 <pre><code>FILA DE ENTRADA (inbound):    Channels colocam &rarr; Agent retira
@@ -490,7 +490,7 @@ FILA DE SAIDA   (outbound):   Agent coloca     &rarr; Channels retiram</code></p
   <!-- AGENT -->
   <section id="agent">
     <h2><span class="num">3.</span> Agent Loop &mdash; O cerebro</h2>
-    <p><strong>Arquivo:</strong> <code>nanobot/agent/loop.py</code></p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/agent/loop.py</code></p>
     <p>Este e o coracao do nanobot. Funciona assim:</p>
 
 <pre><code>LOOP INFINITO:
@@ -542,7 +542,7 @@ async def _process_message(self, msg):
   <!-- PROVIDER -->
   <section id="provider">
     <h2><span class="num">4.</span> Provider &mdash; A conexao com a IA</h2>
-    <p><strong>Arquivo:</strong> <code>nanobot/providers/litellm_provider.py</code></p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/providers/litellm_provider.py</code></p>
     <p>O provider e quem <strong>faz a chamada para a API</strong> do modelo de linguagem (GPT, Claude, Qwen, etc.).</p>
     <p>O nanobot usa uma biblioteca chamada <strong>LiteLLM</strong> que funciona como um "tradutor universal" &mdash; voce manda no formato OpenAI e ele traduz para qualquer provider:</p>
 
@@ -561,7 +561,7 @@ async def _process_message(self, msg):
         )</code></pre>
 
     <h3>O Registry de Providers</h3>
-    <p><strong>Arquivo:</strong> <code>nanobot/providers/registry.py</code></p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/providers/registry.py</code></p>
     <p>Cada provider tem uma "spec" que diz como configurar:</p>
 
 <pre><code class="language-python">ProviderSpec(
@@ -593,7 +593,7 @@ async def _process_message(self, msg):
   <!-- TOOLS -->
   <section id="tools">
     <h2><span class="num">5.</span> Tools &mdash; As ferramentas do agente</h2>
-    <p><strong>Arquivos:</strong> <code>nanobot/agent/tools/</code> (6 arquivos)</p>
+    <p><strong>Arquivos:</strong> <code>arckhe-nanobot/agent/tools/</code> (6 arquivos)</p>
     <p>Tools sao as "maos" do agente. Sem elas, ele so fala. Com elas, ele <strong>faz coisas</strong>.</p>
     <p>Cada tool e uma classe Python:</p>
 
@@ -645,29 +645,29 @@ BLOCKED = ["rm -rf /", "dd if=", ":(){ :|:", "mkfs", "> /dev/"]
 INJECTION = [";", "&&", "||", "|", "`", "$("]
 
 # Se restrict_to_workspace = true:
-# Todo comando roda dentro de ~/.nanobot/workspace/ apenas</code></pre>
+# Todo comando roda dentro de ~/.arckhe-nanobot/workspace/ apenas</code></pre>
   </section>
 
   <!-- CONTEXT -->
   <section id="context">
     <h2><span class="num">6.</span> Context &mdash; Personalidade e Memoria</h2>
-    <p><strong>Arquivo:</strong> <code>nanobot/agent/context.py</code></p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/agent/context.py</code></p>
     <p>Quando o agente vai responder, ele precisa de <strong>contexto</strong> &mdash; quem ele e, o que sabe, o que o usuario ja disse. O ContextBuilder monta tudo isso num "system prompt".</p>
 
     <h3>O que vai no contexto (nesta ordem)</h3>
     <table>
       <tr><th>#</th><th>Conteudo</th><th>Origem</th></tr>
       <tr><td>1</td><td><strong>Identidade</strong> &mdash; "Voce e o nanobot, assistente pessoal"</td><td>Hardcoded + data/hora</td></tr>
-      <tr><td>2</td><td><strong>Bootstrap files</strong> &mdash; AGENTS.md, SOUL.md, USER.md</td><td><code>~/.nanobot/workspace/</code></td></tr>
-      <tr><td>3</td><td><strong>Memoria</strong> &mdash; MEMORY.md + notas dos ultimos 7 dias</td><td><code>~/.nanobot/workspace/memory/</code></td></tr>
-      <tr><td>4</td><td><strong>Skills</strong> &mdash; lista resumida ou conteudo completo</td><td><code>nanobot/skills/</code></td></tr>
+      <tr><td>2</td><td><strong>Bootstrap files</strong> &mdash; AGENTS.md, SOUL.md, USER.md</td><td><code>~/.arckhe-nanobot/workspace/</code></td></tr>
+      <tr><td>3</td><td><strong>Memoria</strong> &mdash; MEMORY.md + notas dos ultimos 7 dias</td><td><code>~/.arckhe-nanobot/workspace/memory/</code></td></tr>
+      <tr><td>4</td><td><strong>Skills</strong> &mdash; lista resumida ou conteudo completo</td><td><code>arckhe-nanobot/skills/</code></td></tr>
       <tr><td>5</td><td><strong>Historico</strong> &mdash; ultimas 50 mensagens deste chat</td><td>Sessao (.jsonl)</td></tr>
       <tr><td>6</td><td><strong>Mensagem atual</strong> do usuario</td><td>InboundMessage</td></tr>
     </table>
 
     <h3>Memoria persistente</h3>
-    <p><strong>Arquivo:</strong> <code>nanobot/agent/memory.py</code></p>
-<pre><code>~/.nanobot/workspace/memory/
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/agent/memory.py</code></p>
+<pre><code>~/.arckhe-nanobot/workspace/memory/
 +-- MEMORY.md           &larr; Memoria permanente (agente pode editar)
 +-- 2026-02-10.md       &larr; Notas de hoje (agente pode adicionar)</code></pre>
     <p>O agente pode escrever na memoria usando o tool <code>write_file</code>. Na proxima conversa, o contexto inclui essas memorias automaticamente.</p>
@@ -676,11 +676,11 @@ INJECTION = [";", "&&", "||", "|", "`", "$("]
   <!-- SESSIONS -->
   <section id="sessions">
     <h2><span class="num">7.</span> Sessions &mdash; Historico Salvo</h2>
-    <p><strong>Arquivo:</strong> <code>nanobot/session/manager.py</code></p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/session/manager.py</code></p>
     <p>Cada conversa e uma <strong>sessao</strong> identificada por <code>channel:chat_id</code> (ex: <code>telegram:123456789</code>).</p>
     <p>As sessoes ficam salvas como arquivos <code>.jsonl</code> (uma linha JSON por mensagem):</p>
 
-<pre><code>~/.nanobot/sessions/
+<pre><code>~/.arckhe-nanobot/sessions/
 +-- telegram_123456789.jsonl</code></pre>
 
     <p>Conteudo do arquivo:</p>
@@ -704,7 +704,7 @@ INJECTION = [";", "&&", "||", "|", "`", "$("]
     <h2>Pecas Extras</h2>
 
     <h3>Cron &mdash; Tarefas agendadas</h3>
-    <p><strong>Arquivo:</strong> <code>nanobot/cron/service.py</code></p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/cron/service.py</code></p>
     <p>Um timer que roda a cada 10-30 segundos verificando se tem tarefa pra executar:</p>
 
 <pre><code class="language-python">CronJob(
@@ -723,11 +723,11 @@ INJECTION = [";", "&&", "||", "|", "`", "$("]
     </table>
 
     <h3>Heartbeat &mdash; Batimento cardiaco</h3>
-    <p><strong>Arquivo:</strong> <code>nanobot/heartbeat/service.py</code></p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/heartbeat/service.py</code></p>
     <p>A cada 30 minutos, o heartbeat "cutuca" o agente: "leia o HEARTBEAT.md e faca o que tiver la". Se nao tem nada, o agente responde <code>HEARTBEAT_OK</code> e volta a dormir.</p>
 
     <h3>Subagent &mdash; Tarefas em background</h3>
-    <p><strong>Arquivo:</strong> <code>nanobot/agent/subagent.py</code></p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/agent/subagent.py</code></p>
     <p>O agente pode "se clonar" pra fazer tarefas demoradas em paralelo:</p>
 
 <pre><code>Agente recebe: "pesquise sobre X e me mande um relatorio"
@@ -738,7 +738,7 @@ INJECTION = [";", "&&", "||", "|", "`", "$("]
     <p>Maximo <strong>5 subagents simultaneos</strong>.</p>
 
     <h3>Skills &mdash; Habilidades do agente</h3>
-    <p><strong>Arquivo:</strong> <code>nanobot/agent/skills.py</code></p>
+    <p><strong>Arquivo:</strong> <code>arckhe-nanobot/agent/skills.py</code></p>
     <p>Skills sao pacotes de conhecimento em Markdown (<code>SKILL.md</code>) que o agente carrega conforme necessario:</p>
     <ol>
       <li>Skills <strong>always-on</strong> &rarr; conteudo completo no prompt</li>
@@ -902,7 +902,7 @@ INJECTION = [";", "&&", "||", "|", "`", "$("]
 
     <h3>Estrutura de diretorios do codigo-fonte</h3>
     <div class="diagram">
-<pre><code>nanobot/                          &larr; Pacote principal Python
+<pre><code>arckhe-nanobot/                          &larr; Pacote principal Python
 +-- __init__.py
 +-- __main__.py                   &larr; Entry point (python -m nanobot)
 |

@@ -35,7 +35,7 @@ cd /root
 git clone https://github.com/linnoff88-dev/nanobot.git
 cd nanobot
 ```
-Baixa todo o codigo do GitHub pra `/root/nanobot/`. O `cd` entra na pasta.
+Baixa todo o codigo do GitHub pra `/root/arckhe-nanobot/`. O `cd` entra na pasta.
 
 ### 5. Criar o ambiente virtual (venv)
 
@@ -79,10 +79,10 @@ Isso demora 1-2 minutos.
 ```bash
 nanobot onboard
 ```
-Cria a estrutura de dados em `~/.nanobot/`:
+Cria a estrutura de dados em `~/.arckhe-nanobot/`:
 
 ```
-/root/.nanobot/
+/root/.arckhe-nanobot/
 ├── config.json     ← config com valores padrao (vazia)
 └── workspace/
     ├── AGENTS.md   ← instrucoes pro agente
@@ -94,7 +94,7 @@ Cria a estrutura de dados em `~/.nanobot/`:
 ### 9. Editar a configuracao
 
 ```bash
-nano ~/.nanobot/config.json
+nano ~/.arckhe-nanobot/config.json
 ```
 `nano` e um editor de texto no terminal. Substitua o conteudo por:
 
@@ -130,7 +130,7 @@ Para salvar no nano: `Ctrl+O`, Enter, `Ctrl+X`.
 ### 10. Proteger o config
 
 ```bash
-chmod 600 ~/.nanobot/config.json
+chmod 600 ~/.arckhe-nanobot/config.json
 ```
 Faz com que so o root consiga ler o arquivo (tem senhas dentro).
 
@@ -177,11 +177,11 @@ nanobot gateway
 
 **Em background** (fica rodando mesmo se fechar o terminal):
 ```bash
-nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &
+nohup python -m nanobot gateway > ~/.arckhe-nanobot/gateway.log 2>&1 &
 ```
 - `nohup` → nao morre quando fechar o SSH
 - `&` → roda em segundo plano
-- `> ~/.nanobot/gateway.log 2>&1` → joga a saida pro arquivo de log
+- `> ~/.arckhe-nanobot/gateway.log 2>&1` → joga a saida pro arquivo de log
 
 ### Resumo da instalacao em uma linha
 
@@ -207,7 +207,7 @@ Analogia:
 
 ### Scripts disponiveis
 
-Na pasta `/root/nanobot/` existem dois scripts de ajuda:
+Na pasta `/root/arckhe-nanobot/` existem dois scripts de ajuda:
 
 **`start.sh`** — Ativa o ambiente virtual do nanobot:
 ```bash
@@ -252,10 +252,10 @@ cd /root/nanobot && source venv/bin/activate
 | Ver configuracao          | `nanobot status` |
 | Ver se esta rodando       | `ps aux \| grep 'nanobot gateway'` |
 | Iniciar (foreground)      | `nanobot gateway` |
-| Iniciar (background)      | `nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &` |
+| Iniciar (background)      | `nohup python -m nanobot gateway > ~/.arckhe-nanobot/gateway.log 2>&1 &` |
 | Parar                     | `pkill -f 'nanobot gateway'` |
-| Reiniciar                 | `pkill -f 'nanobot gateway' && sleep 2 && nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &` |
-| Ver log ao vivo           | `tail -f ~/.nanobot/gateway.log` |
+| Reiniciar                 | `pkill -f 'nanobot gateway' && sleep 2 && nohup python -m nanobot gateway > ~/.arckhe-nanobot/gateway.log 2>&1 &` |
+| Ver log ao vivo           | `tail -f ~/.arckhe-nanobot/gateway.log` |
 | Ver canais                | `nanobot channels status` |
 | Ver tarefas agendadas     | `nanobot cron list` |
 | Checar seguranca          | `nanobot security-check` |
@@ -268,7 +268,7 @@ cd /root/nanobot && source venv/bin/activate
 nb
 git pull && pip install -e .
 pkill -f 'nanobot gateway'
-nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &
+nohup python -m nanobot gateway > ~/.arckhe-nanobot/gateway.log 2>&1 &
 ```
 
 ---
@@ -277,15 +277,15 @@ nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &
 
 ```
 /root/
-├── nanobot/                    ← CODIGO (git clone)
+├── arckhe-nanobot/                    ← CODIGO (git clone)
 │   ├── venv/                   ← Ambiente virtual Python
-│   ├── nanobot/                ← Codigo-fonte do bot
+│   ├── arckhe-nanobot/                ← Codigo-fonte do bot
 │   ├── bridge/                 ← Bridge WhatsApp (Node.js)
 │   ├── start.sh                ← Script: ativa o venv
 │   ├── help.sh                 ← Script: mostra guia rapido
 │   └── pyproject.toml          ← Dependencias do projeto
 │
-├── .nanobot/                   ← DADOS DE RUNTIME
+├── .arckhe-nanobot/                   ← DADOS DE RUNTIME
 │   ├── config.json             ← Chaves, modelo, canais (ARQUIVO PRINCIPAL)
 │   ├── gateway.log             ← Log do servidor
 │   ├── sessions/               ← Historico de conversas
@@ -295,8 +295,8 @@ nohup python -m nanobot gateway > ~/.nanobot/gateway.log 2>&1 &
 └── .bashrc                     ← Atalhos do terminal (nb, nbhelp)
 ```
 
-**Importante:** Existem DOIS config.json. O que vale e o de `~/.nanobot/config.json`.
-O que fica em `/root/nanobot/config.example.json` e so um exemplo e NAO e usado pelo nanobot.
+**Importante:** Existem DOIS config.json. O que vale e o de `~/.arckhe-nanobot/config.json`.
+O que fica em `/root/arckhe-nanobot/config.example.json` e so um exemplo e NAO e usado pelo nanobot.
 
 ---
 
@@ -321,5 +321,5 @@ Quer parar?
 
 Quer ver o que esta acontecendo?
     │
-    └── tail -f ~/.nanobot/gateway.log  ← log em tempo real
+    └── tail -f ~/.arckhe-nanobot/gateway.log  ← log em tempo real
 ```

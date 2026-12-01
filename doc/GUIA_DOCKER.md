@@ -44,7 +44,7 @@ O que isso faz por dentro (leva 2-3 minutos na primeira vez):
 | `useradd nanobot` | Cria um usuario sem privilegios (seguranca) |
 | `uv pip install .` | Instala todas as dependencias do nanobot |
 | `npm install && build` | Compila a bridge do WhatsApp |
-| `mkdir .nanobot/...` | Cria a estrutura de dados |
+| `mkdir .arckhe-nanobot/...` | Cria a estrutura de dados |
 | `CMD ["gateway"]` | Quando iniciar, roda `nanobot gateway` automaticamente |
 
 O `-d` significa "detached" — roda em background.
@@ -90,13 +90,13 @@ EOF
 
 Depois copie pra dentro:
 ```bash
-docker compose cp /tmp/nanobot-config.json nanobot:/home/nanobot/.nanobot/config.json
+docker compose cp /tmp/nanobot-config.json nanobot:/home/arckhe-nanobot/.arckhe-nanobot/config.json
 ```
 
 **Opcao B: editar direto dentro do container**
 ```bash
 docker compose exec nanobot bash
-nano ~/.nanobot/config.json
+nano ~/.arckhe-nanobot/config.json
 exit
 ```
 
@@ -150,9 +150,9 @@ docker compose exec nanobot nanobot agent -m "Ola!"
 
 | | VPS Direto | Docker |
 |--|-----------|--------|
-| Codigo | `/root/nanobot/` | `/app/` (dentro do container) |
-| Config | `/root/.nanobot/config.json` | Volume `nanobot-data` (persistente) |
-| Venv | `/root/nanobot/venv/` | Nao precisa (ja e isolado) |
+| Codigo | `/root/arckhe-nanobot/` | `/app/` (dentro do container) |
+| Config | `/root/.arckhe-nanobot/config.json` | Volume `nanobot-data` (persistente) |
+| Venv | `/root/arckhe-nanobot/venv/` | Nao precisa (ja e isolado) |
 | Precisa ativar venv? | Sim, sempre | Nao |
 | Sobrevive reboot? | Nao (sem systemd) | Sim (`restart: unless-stopped`) |
 | Limites de recurso | Sem limite | 2GB RAM, 2 CPUs |
@@ -180,7 +180,7 @@ services:
     ports:
       - "127.0.0.1:18790:18790"           # Gateway so em localhost
     volumes:
-      - nanobot-data:/home/nanobot/.nanobot  # Dados persistentes
+      - nanobot-data:/home/arckhe-nanobot/.nanobot  # Dados persistentes
     environment:
       - TZ=America/Sao_Paulo              # Timezone
     deploy:

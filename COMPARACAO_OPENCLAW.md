@@ -72,7 +72,7 @@
 - Lê "hoje" e "ontem" no início da sessêo
 
 ### nanobot
-- Sessões salvas em JSONL (`~/.nanobot/session/`)
+- Sessões salvas em JSONL (`~/.arckhe-nanobot/session/`)
 - Memória de longo prazo via `workspace/memory/MEMORY.md`
 - Context management simples
 - Sem vector indexing sofisticado

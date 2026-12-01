@@ -1,3 +1,5 @@
+**Idiomas:** [Português](README.pt.md)
+
 ï»¿<div align="center">
   <img src="nanobot_logo.png" alt="nanobot" width="500">
   <h1>nanobot: Ultra-Lightweight Personal AI Assistant</h1>
@@ -199,7 +201,7 @@ nanobot onboard
 docker compose exec nanobot nanobot onboard
 ```
 
-Isso cria a pasta `~/.nanobot/` com a configuraêÂ§êÂ£o padrêÂ£o e o workspace do agente.
+Isso cria a pasta `~/.arckhe-nanobot/` com a configuraêÂ§êÂ£o padrêÂ£o e o workspace do agente.
 
 ### Passo 2: Configurar atalhos (opcional, recomendado)
 
@@ -240,21 +242,21 @@ TambêÂ©m existem dois scripts na raiz do projeto:
 >
 > | DiretêÂ³rio | O que êÂ© | Exemplo |
 > |-----------|---------|---------|
-> | `~/nanobot/` | **CêÂ³digo fonte** (repositêÂ³rio git) | `~/nanobot/nanobot/`, `~/nanobot/README.md` |
-> | `~/.nanobot/` | **Dados e configuraêÂ§êÂ£o** (pasta oculta) | `~/.nanobot/config.json`, `~/.nanobot/workspace/` |
+> | `~/arckhe-nanobot/` | **CêÂ³digo fonte** (repositêÂ³rio git) | `~/arckhe-nanobot/arckhe-nanobot/`, `~/arckhe-nanobot/README.md` |
+> | `~/.arckhe-nanobot/` | **Dados e configuraêÂ§êÂ£o** (pasta oculta) | `~/.arckhe-nanobot/config.json`, `~/.arckhe-nanobot/workspace/` |
 >
-> O arquivo de configuraêÂ§êÂ£o fica em **`~/.nanobot/config.json`** (com ponto!).
-> Se vocêÂª editar `~/nanobot/config.json` (sem ponto), o nanobot **nêÂ£o vai encontrar**.
+> O arquivo de configuraêÂ§êÂ£o fica em **`~/.arckhe-nanobot/config.json`** (com ponto!).
+> Se vocêÂª editar `~/arckhe-nanobot/config.json` (sem ponto), o nanobot **nêÂ£o vai encontrar**.
 
 ```bash
 # Criar o diretêÂ³rio de dados (se nêÂ£o existir)
 mkdir -p ~/.nanobot
 
 # Copiar o exemplo como ponto de partida
-cp ~/nanobot/config.example.json ~/.nanobot/config.json
+cp ~/arckhe-nanobot/config.example.json ~/.arckhe-nanobot/config.json
 
 # Editar e colocar sua API key
-nano ~/.nanobot/config.json
+nano ~/.arckhe-nanobot/config.json
 ```
 
 > [!TIP]
@@ -324,13 +326,13 @@ nano ~/.nanobot/config.json
 > Consulte a pêÂ¡gina do modelo no seu provider para o nome exato.
 
 > [!IMPORTANT]
-> Depois de salvar, proteja o arquivo: `chmod 600 ~/.nanobot/config.json`
+> Depois de salvar, proteja o arquivo: `chmod 600 ~/.arckhe-nanobot/config.json`
 
 **Verificar se o config foi carregado corretamente:**
 ```bash
 nanobot status
 ```
-Todos os providers com API key devem aparecer com **ê¢Åâ**. Se aparecer "not set", verifique se editou o arquivo correto (`~/.nanobot/config.json`).
+Todos os providers com API key devem aparecer com **ê¢Åâ**. Se aparecer "not set", verifique se editou o arquivo correto (`~/.arckhe-nanobot/config.json`).
 
 ### Passo 4: Testar
 
@@ -363,11 +365,11 @@ Wants=network-online.target
 Type=simple
 User=root
 WorkingDirectory=/root/nanobot
-ExecStart=/root/nanobot/venv/bin/python -m nanobot gateway
+ExecStart=/root/arckhe-nanobot/venv/bin/python -m nanobot gateway
 Restart=on-failure
 RestartSec=5
-StandardOutput=append:/root/.nanobot/gateway.log
-StandardError=append:/root/.nanobot/gateway.log
+StandardOutput=append:/root/.arckhe-nanobot/gateway.log
+StandardError=append:/root/.arckhe-nanobot/gateway.log
 
 [Install]
 WantedBy=multi-user.target
@@ -390,7 +392,7 @@ systemctl start nanobot.service
 | Parar | `systemctl stop nanobot` |
 | Reiniciar | `systemctl restart nanobot` |
 | Ver status | `systemctl status nanobot` |
-| Ver log ao vivo | `journalctl -u nanobot -f` ou `tail -f ~/.nanobot/gateway.log` |
+| Ver log ao vivo | `journalctl -u nanobot -f` ou `tail -f ~/.arckhe-nanobot/gateway.log` |
 | Desabilitar autostart | `systemctl disable nanobot` |
 
 ### Passo 6: Verificar seguranêÂ§a
@@ -426,7 +428,7 @@ cd /root/nanobot && source venv/bin/activate
 | Iniciar                   | `systemctl start nanobot` | `nanobot gateway` |
 | Parar                     | `systemctl stop nanobot` | `pkill -f 'nanobot gateway'` |
 | Reiniciar                 | `systemctl restart nanobot` | `pkill -f 'nanobot gateway' && nanobot gateway` |
-| Ver log ao vivo           | `journalctl -u nanobot -f` | `tail -f ~/.nanobot/gateway.log` |
+| Ver log ao vivo           | `journalctl -u nanobot -f` | `tail -f ~/.arckhe-nanobot/gateway.log` |
 | Ver guia rêÂ¡pido           | `bash help.sh` | `bash help.sh` |
 
 ### Atualizar o cêÂ³digo
@@ -446,14 +448,14 @@ systemctl restart nanobot
 
 ```bash
 # Verificar se o config estêÂ¡ no lugar certo
-cat ~/.nanobot/config.json
+cat ~/.arckhe-nanobot/config.json
 
 # Se mostrar keys vazias ou arquivo nêÂ£o encontrado:
-cp ~/nanobot/config.example.json ~/.nanobot/config.json
-nano ~/.nanobot/config.json   # Adicionar sua API key
+cp ~/arckhe-nanobot/config.example.json ~/.arckhe-nanobot/config.json
+nano ~/.arckhe-nanobot/config.json   # Adicionar sua API key
 ```
 
-Lembre: `~/.nanobot/` (com ponto) ê¢â°Â  `~/nanobot/` (sem ponto).
+Lembre: `~/.arckhe-nanobot/` (com ponto) ê¢â°Â  `~/arckhe-nanobot/` (sem ponto).
 
 </details>
 
@@ -474,8 +476,8 @@ pip install -e .
 <details>
 <summary><b>nanobot status mostra providers "not set" mesmo com key configurada</b></summary>
 
-1. Verifique se editou `~/.nanobot/config.json` (com ponto)
-2. Verifique se o JSON êÂ© vêÂ¡lido: `python3 -c "import json; json.load(open('/root/.nanobot/config.json')); print('OK')"`
+1. Verifique se editou `~/.arckhe-nanobot/config.json` (com ponto)
+2. Verifique se o JSON êÂ© vêÂ¡lido: `python3 -c "import json; json.load(open('/root/.arckhe-nanobot/config.json')); print('OK')"`
 3. Verifique se a key estêÂ¡ no campo correto (ex: `providers.openrouter.apiKey`)
 4. Rode `python3 diagnose.py` na pasta do projeto para diagnêÂ³stico detalhado
 
@@ -515,7 +517,7 @@ Run nanobot with your own local models using vLLM or any OpenAI-compatible serve
 vllm serve meta-llama/Llama-3.1-8B-Instruct --port 8000
 ```
 
-**2. Configure** (`~/.nanobot/config.json`)
+**2. Configure** (`~/.arckhe-nanobot/config.json`)
 
 ```json
 {
@@ -573,7 +575,7 @@ Talk to your nanobot through Telegram, Discord, WhatsApp, or Feishu ê¢â¬â
 
 **3. Configurar**
 
-Edite `~/.nanobot/config.json` e adicione/atualize a seêÂ§êÂ£o `channels`:
+Edite `~/.arckhe-nanobot/config.json` e adicione/atualize a seêÂ§êÂ£o `channels`:
 
 ```json
 {
@@ -670,7 +672,7 @@ apt install -y nodejs
 **2. Compilar a bridge do WhatsApp**
 
 ```bash
-cd ~/nanobot/bridge
+cd ~/arckhe-nanobot/bridge
 npm install && npm run build
 cd ~/nanobot
 ```
@@ -687,7 +689,7 @@ Um QR code vai aparecer no terminal. No celular:
 
 **4. Configurar**
 
-Edite `~/.nanobot/config.json` e adicione a seêÂ§êÂ£o WhatsApp:
+Edite `~/.arckhe-nanobot/config.json` e adicione a seêÂ§êÂ£o WhatsApp:
 
 ```json
 {
@@ -814,7 +816,7 @@ nanobot gateway
 
 ## ê¢Å¡â¢ê¯Â¸Â Configuration
 
-Config file: `~/.nanobot/config.json`
+Config file: `~/.arckhe-nanobot/config.json`
 
 ### Providers
 
@@ -838,10 +840,10 @@ Config file: `~/.nanobot/config.json`
 <details>
 <summary><b>Adding a New Provider (Developer Guide)</b></summary>
 
-nanobot uses a **Provider Registry** (`nanobot/providers/registry.py`) as the single source of truth.
+nanobot uses a **Provider Registry** (`arckhe-nanobot/providers/registry.py`) as the single source of truth.
 Adding a new provider only takes **2 steps** ê¢â¬â no if-elif chains to touch.
 
-**Step 1.** Add a `ProviderSpec` entry to `PROVIDERS` in `nanobot/providers/registry.py`:
+**Step 1.** Add a `ProviderSpec` entry to `PROVIDERS` in `arckhe-nanobot/providers/registry.py`:
 
 ```python
 ProviderSpec(
@@ -854,7 +856,7 @@ ProviderSpec(
 )
 ```
 
-**Step 2.** Add a field to `ProvidersConfig` in `nanobot/config/schema.py`:
+**Step 2.** Add a field to `ProvidersConfig` in `arckhe-nanobot/config/schema.py`:
 
 ```python
 class ProvidersConfig(BaseModel):
@@ -927,7 +929,7 @@ Inclui:
   - `text-animations-word-highlight.tsx` ê¢â¬â destaque de palavra com animaêÂ§êÂ£o wipe
 
 ```
-nanobot/skills/remotion/
+arckhe-nanobot/skills/remotion/
 ê¢âÅê¢ââ¬ê¢ââ¬ SKILL.md                              ê¢â Â êÂndice e referêÂªncia rêÂ¡pida
 ê¢âÅê¢ââ¬ê¢ââ¬ rules/                                ê¢â Â 35 regras detalhadas
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ animations.md, timing.md          #   AnimaêÂ§êÂµes e interpolaêÂ§êÂ£o
@@ -1015,7 +1017,7 @@ cat > /tmp/nanobot-config.json << 'EOF'
   }
 }
 EOF
-docker compose cp /tmp/nanobot-config.json nanobot:/home/nanobot/.nanobot/config.json
+docker compose cp /tmp/nanobot-config.json nanobot:/home/arckhe-nanobot/.arckhe-nanobot/config.json
 
 # 4. Reiniciar pra pegar a nova config
 docker compose restart
@@ -1042,7 +1044,7 @@ docker compose restart
 
 ```bash
 docker build -t nanobot .
-docker run -v ~/.nanobot:/home/nanobot/.nanobot -p 127.0.0.1:18790:18790 --restart unless-stopped -d nanobot gateway
+docker run -v ~/.nanobot:/home/arckhe-nanobot/.nanobot -p 127.0.0.1:18790:18790 --restart unless-stopped -d nanobot gateway
 ```
 
 **Docker vs VPS direto:**
@@ -1059,8 +1061,8 @@ docker run -v ~/.nanobot:/home/nanobot/.nanobot -p 127.0.0.1:18790:18790 --resta
 
 ```
 /root/
-ê¢âÅê¢ââ¬ê¢ââ¬ nanobot/                    ê¢â Â CêâDIGO (git clone)
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ nanobot/                ê¢â Â CêÂ³digo-fonte do bot
+ê¢âÅê¢ââ¬ê¢ââ¬ arckhe-nanobot/                    ê¢â Â CêâDIGO (git clone)
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ arckhe-nanobot/                ê¢â Â CêÂ³digo-fonte do bot
 ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ agent/              #   ê°Å¸Â§Â  Core agent logic (loop, context, memory, tools)
 ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ channels/           #   ê°Å¸âÂ± Telegram, Discord, WhatsApp, Feishu, DingTalk
 ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ providers/          #   ê°Å¸Â¤â LLM providers (OpenRouter, Anthropic, etc.)
@@ -1089,7 +1091,7 @@ docker run -v ~/.nanobot:/home/nanobot/.nanobot -p 127.0.0.1:18790:18790 --resta
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ pyproject.toml          ê¢â Â DependêÂªncias do projeto
 ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ config.example.json     ê¢â Â Exemplo de configuraêÂ§êÂ£o
 ê¢ââ
-ê¢ââê¢ââ¬ê¢ââ¬ .nanobot/                   ê¢â Â DADOS DE RUNTIME (criado pelo onboard)
+ê¢ââê¢ââ¬ê¢ââ¬ .arckhe-nanobot/                   ê¢â Â DADOS DE RUNTIME (criado pelo onboard)
     ê¢âÅê¢ââ¬ê¢ââ¬ config.json             ê¢â Â ConfiguraêÂ§êÂ£o real (chaves, modelo, canais)
     ê¢âÅê¢ââ¬ê¢ââ¬ gateway.log             ê¢â Â Log do servidor
     ê¢âÅê¢ââ¬ê¢ââ¬ sessions/               ê¢â Â HistêÂ³rico de conversas
@@ -1098,8 +1100,8 @@ docker run -v ~/.nanobot:/home/nanobot/.nanobot -p 127.0.0.1:18790:18790 --resta
 ```
 
 > [!CAUTION]
-> Existem **DOIS** diretêÂ³rios parecidos. O nanobot lêÂª a configuraêÂ§êÂ£o de `~/.nanobot/config.json`
-> (com ponto). O arquivo `~/nanobot/config.example.json` (sem ponto) êÂ© apenas um exemplo.
+> Existem **DOIS** diretêÂ³rios parecidos. O nanobot lêÂª a configuraêÂ§êÂ£o de `~/.arckhe-nanobot/config.json`
+> (com ponto). O arquivo `~/arckhe-nanobot/config.example.json` (sem ponto) êÂ© apenas um exemplo.
 
 ## ê°Å¸ââ CrêÂ©ditos
 

@@ -72,7 +72,7 @@ We aim to respond to security reports within 48 hours.
 2. Add explicit `allowFrom` IDs for each enabled channel
 3. Verify gateway binds to `127.0.0.1` (or use reverse proxy)
 4. Run `nanobot security-check` to validate configuration
-5. Ensure config file permissions: `chmod 600 ~/.nanobot/config.json`
+5. Ensure config file permissions: `chmod 600 ~/.arckhe-nanobot/config.json`
 6. Use environment variables or config for API keys (never hardcode)
 7. Running as non-root user
 8. Dependencies updated to latest secure versions
@@ -142,7 +142,7 @@ nanobot agent -m "read_file path='../../../etc/passwd'"
 
 ```bash
 # Store in config file with restricted permissions
-chmod 600 ~/.nanobot/config.json
+chmod 600 ~/.arckhe-nanobot/config.json
 ```
 
 ### Production Deployment

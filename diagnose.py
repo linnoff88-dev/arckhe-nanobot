@@ -8,7 +8,7 @@ print(f"1. Path: {path}")
 print(f"2. Exists: {path.exists()}")
 
 if not path.exists():
-    print("ERRO: Arquivo nao existe! Crie com: nano ~/.nanobot/config.json")
+    print("ERRO: Arquivo nao existe! Crie com: nano ~/.arckhe-nanobot/config.json")
     exit(1)
 
 content = path.read_text()

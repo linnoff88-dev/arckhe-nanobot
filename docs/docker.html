@@ -520,7 +520,7 @@ docker compose exec nanobot nanobot onboard</code></pre>
           <tr><td>Usuario</td><td><code>useradd -m nanobot</code></td><td>Cria usuario non-root por seguranca (nunca roda como root)</td></tr>
           <tr><td>Python deps</td><td><code>uv pip install --system .</code></td><td>Instala todas as dependencias Python sem precisar de venv (usa <code>uv</code> que e 10-100x mais rapido que pip)</td></tr>
           <tr><td>WhatsApp bridge</td><td><code>npm install && npm run build</code></td><td>Compila a bridge Node.js para WhatsApp (Baileys)</td></tr>
-          <tr><td>Diretorios</td><td><code>mkdir -p ~/.nanobot/...</code></td><td>Cria toda a estrutura de pastas: workspace, sessions, memory, skills, cron, history</td></tr>
+          <tr><td>Diretorios</td><td><code>mkdir -p ~/.arckhe-nanobot/...</code></td><td>Cria toda a estrutura de pastas: workspace, sessions, memory, skills, cron, history</td></tr>
           <tr><td>Inicializacao</td><td><code>CMD ["gateway"]</code></td><td>Quando o container inicia, roda <code>nanobot gateway</code> automaticamente</td></tr>
         </table>
       </div>
@@ -560,7 +560,7 @@ docker compose exec nanobot nanobot onboard</code></pre>
   }
 }</code></pre>
       <p>Depois, copie para dentro do container:</p>
-<pre><code>docker compose cp config.json nanobot:/home/nanobot/.nanobot/config.json</code></pre>
+<pre><code>docker compose cp config.json nanobot:/home/arckhe-nanobot/.arckhe-nanobot/config.json</code></pre>
     </div>
 
     <!-- Opcao B -->
@@ -571,7 +571,7 @@ docker compose exec nanobot nanobot onboard</code></pre>
 docker compose exec nanobot bash
 
 # Editar a configuracao (nano ja disponivel no container)
-nano ~/.nanobot/config.json
+nano ~/.arckhe-nanobot/config.json
 
 # Quando terminar, sair do container
 exit</code></pre>
@@ -692,23 +692,23 @@ INFO  Agent loop running</code></pre>
       <tr><th>Item</th><th>VPS Direto</th><th>Docker</th></tr>
       <tr>
         <td>Codigo fonte</td>
-        <td><code>~/nanobot/</code> (onde voce clonou)</td>
+        <td><code>~/arckhe-nanobot/</code> (onde voce clonou)</td>
         <td><code>/app/</code> dentro do container</td>
       </tr>
       <tr>
         <td>Configuracao</td>
-        <td><code>~/.nanobot/config.json</code></td>
-        <td><code>/home/nanobot/.nanobot/config.json</code> (no volume <code>nanobot-data</code>)</td>
+        <td><code>~/.arckhe-nanobot/config.json</code></td>
+        <td><code>/home/arckhe-nanobot/.arckhe-nanobot/config.json</code> (no volume <code>nanobot-data</code>)</td>
       </tr>
       <tr>
         <td>Sessoes</td>
-        <td><code>~/.nanobot/sessions/</code></td>
-        <td><code>/home/nanobot/.nanobot/sessions/</code> (no volume)</td>
+        <td><code>~/.arckhe-nanobot/sessions/</code></td>
+        <td><code>/home/arckhe-nanobot/.arckhe-nanobot/sessions/</code> (no volume)</td>
       </tr>
       <tr>
         <td>Workspace</td>
-        <td><code>~/.nanobot/workspace/</code></td>
-        <td><code>/home/nanobot/.nanobot/workspace/</code> (no volume)</td>
+        <td><code>~/.arckhe-nanobot/workspace/</code></td>
+        <td><code>/home/arckhe-nanobot/.arckhe-nanobot/workspace/</code> (no volume)</td>
       </tr>
       <tr>
         <td>Venv necessario?</td>
@@ -792,7 +792,7 @@ INFO  Agent loop running</code></pre>
     volumes:
       # Volume nomeado que persiste TODOS os dados do nanobot:
       # config.json, sessoes, workspace, memoria, cron, historico
-      - nanobot-data:/home/nanobot/.nanobot
+      - nanobot-data:/home/arckhe-nanobot/.nanobot
 
     environment:
       # Opcional: passar API keys via variaveis de ambiente
@@ -841,7 +841,7 @@ COPY pyproject.toml README.md LICENSE ./
 RUN uv pip install --system --no-cache .
 
 # 5. Copia codigo fonte e reinstala
-COPY nanobot/ nanobot/
+COPY arckhe-nanobot/ arckhe-nanobot/
 COPY bridge/ bridge/
 RUN uv pip install --system --no-cache .
 
@@ -849,12 +849,12 @@ RUN uv pip install --system --no-cache .
 RUN npm install && npm run build
 
 # 7. Cria estrutura de diretorios com permissoes corretas
-RUN mkdir -p /home/nanobot/.nanobot/workspace/memory \
-             /home/nanobot/.nanobot/workspace/skills \
-             /home/nanobot/.nanobot/sessions \
-             /home/nanobot/.nanobot/cron \
-             /home/nanobot/.nanobot/history && \
-    chown -R nanobot:nanobot /home/nanobot/.nanobot
+RUN mkdir -p /home/arckhe-nanobot/.arckhe-nanobot/workspace/memory \
+             /home/arckhe-nanobot/.arckhe-nanobot/workspace/skills \
+             /home/arckhe-nanobot/.arckhe-nanobot/sessions \
+             /home/arckhe-nanobot/.arckhe-nanobot/cron \
+             /home/arckhe-nanobot/.arckhe-nanobot/history && \
+    chown -R nanobot:nanobot /home/arckhe-nanobot/.nanobot
 
 # 8. Troca para usuario non-root
 USER nanobot
