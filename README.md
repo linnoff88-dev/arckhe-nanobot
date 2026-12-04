@@ -33,9 +33,9 @@ Adições e melhorias feitas neste repositório sobre o projeto original (~4.400
 | Adição | Detalhes | Linhas |
 |--------|----------|--------|
 | **README em PT-BR** | Instalação, Quick Start, Troubleshooting, Skills, Docker, tudo em português | 1.068 |
-| **GitHub Pages** | [Arquitetura](https://linnoff88-dev.github.io/arckhe-nanobot/) · [Instalação](https://linnoff88-dev.github.io/arckhe-nanobot/instalacao.html) · [Docker](https://linnoff88-dev.github.io/arckhe-nanobot/docker.html) | 2.858 |
+| **GitHub Pages** | [Arquitetura](https://linnoff88-dev.github.io/arckhe-nanobot/) · [Instalação](https://linnoff88-dev.github.io/arckhe-nanobot/) · [Docker](https://linnoff88-dev.github.io/arckhe-nanobot/) | 2.858 |
 | **Guias Markdown** | `doc/GUIA_INSTALACAO.md` + `doc/GUIA_DOCKER.md` para leigos | 520 |
-| **Skill Remotion** | 35 regras + 3 exemplos TSX do [remotion-dev](https://github.com/remotion-dev/remotion) e [linnoff88-dev/remotion-skills](https://github.com/linnoff88-dev/remotion-skills) | — |
+| **Skill Remotion** | 35 regras + 3 exemplos TSX do [remotion-dev](https://github.com/remotion-dev/remotion) e [linnoff88-dev/remotion-skills](https://github.com/linnoff88-dev/arckhe-remotion-skills) | — |
 | **Scripts auxiliares** | `start.sh` (ativa venv), `help.sh` (guia rápido), `diagnose.py` (diagnóstico) | — |
 | **Aliases .bashrc** | `nb` (ativa ambiente), `nbhelp` (guia rápido) | — |
 
@@ -946,7 +946,7 @@ nanobot/skills/remotion/
 ```
 
 > Fonte: [github.com/remotion-dev/remotion](https://github.com/remotion-dev/remotion) (adaptado para formato nanobot)
-> Fork com exemplos: [github.com/linnoff88-dev/remotion-skills](https://github.com/linnoff88-dev/remotion-skills)
+> Fork com exemplos: [github.com/linnoff88-dev/remotion-skills](https://github.com/linnoff88-dev/arckhe-remotion-skills)
 
 ### Como os skills funcionam
 
